@@ -9,3 +9,5 @@
 5. 설비에는 [그림 2.3]와 같이 다양한 센서가 부착되어 있어 실제로 투입된 설비변수 값을 실시간으로 모니터링하고 이 기록을 근거로 공정이 정상인지 비정상인지를 판단하게 된다.
 
 6.  [그림 2.4]를 보면 Equipment에서 Job의 공정이 진행 중일 때 모니터링 되는 변수를 설비변수라고 하고 공정이 Equipment에서 끝나고 오프라인 계측기(Off-line metrology)로 Job의 상태를 측정한 것을 공정변수라고 한다. 공정변수는 Process spec.의 Upper limit과 Lower limit사이에 존재해야 정상적으로 공정이 완료되었다고 간주한다. 그리고 모든 공정이 완료되면 Job의 상태도 검사해야 하는데 이 때는 Job내의 개별 완제품의 상태를 오프라인 계측기로 측정한다. 완제품의 상태를 출력변수라고 부르며 측정된 값은 Product spec.의 Upper limit과 Lower limit사이에 존재해야 정상 품질의 제품이 된다. 
+
+7. Process Table : run no, start time, end time, arrival time, state, job no, equipment no, worker no
