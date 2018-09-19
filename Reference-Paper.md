@@ -56,3 +56,26 @@ Paper [5]: A virtual metrology system for semiconductor manufacturing
 
 VM은 반도체 제조에 많은 이점을 가지고 있지만 해결해야 할 몇 가지 문제가 있습니다. 첫째, 장비 센서 및 실제 계측 측정에서 너무 많은 후보 입력 변수가 있습니다. 설상가상으로 웨이퍼의 수는 대개 매우 적습니다. 그 이유는 계측 프로세스에서 몇 개의 샘플링 된 웨이퍼 만 측정되기 때문입니다. 따라서 VM 시스템을 구축하는 것은 입력 변수가 너무 많을뿐만 아니라 사용 가능한 웨이퍼가 부족하기 때문에 어려움을 겪습니다. 높은 입력 차원이 예측 모델의 성능을 저하시킬 수 있으므로 VM 시스템을 구축 할 때 관련 입력 변수의 최적 하위 집합을 구성하는 방법을 고려해야합니다. 둘째, 결함이 적은 웨이퍼가 극히 적습니다. 이 경우, 결함이있는 웨이퍼와 정상 웨이퍼를 올바르게 학습하기가 어렵 기 때문에 이진 분류 기반 결함 검출기가 정확하게 작동하지 않습니다.
 본 논문에서는 다양한 데이터 마이닝 기법을 사용하여 정확한 VM 모델을 구축했습니다. 변수 선택 및 변수 추출과 같은 차원 축소 기술은 많은 수의 입력 변수를 처리하는 데 사용되었지만 최첨단 예측 알고리즘은 VM 모델의 정확성을 높이기 위해 사용되었습니다. 장애가있는 웨이퍼 검출기로서의 VM 모델의 능력 또한 다루어졌다.
+
+3. Virtual metrology system
+우리는 그림 2에 나타난 절차에 따라 VM 시스템을 개발했다. 각 단계는 다음 하위 절에서 자세히 설명 할 것이다.
+Fig. 2. Virtual metrology system building process.
+Data Acquisition, Data Processing, Dimensionality Reduction, Training VM Models, Performance Evaluation
+VM1 predicts metrology measurements of wafers processed in Etching1 based on sensor data collected from Etching1 and the preceding actual metrology measurements. VM2 predicts metrology measurements of wafers processed in Etching2 based on sensor data collected from Etching2 and the preceding actual metrology measurement. Production sensor data and actual metrology measurements used in our experiment were collected for three months.
+
+이 아래 LotID, WaferID, StepID (8개 Step)가 있다. [중요]
+There are four metrology targets: three for VM1 and one for VM2. Because we developed a customized prediction model for each target, VM1 consists of three predictors while VM2 has one predictor. Each metrology target had its own control specification, such as mean, upper control limit (UCL), and lower control limit (LCL), as summarized in Table 3. Note that the values shown in the table are re-scaled for a proprietary reason. Since the purpose of VM is not only to predict target values but also to detect faulty wafers, whose metrology values are outside the control limit, we utilized the control specification as thresholds for fault detection.
+
+3.5. Performance measure
+We used two performance measures to evaluate VM models. In order to evaluate how well a VM model fits the relation between input data and metrology target values, mean squared error (MSE) was used,
+
+Paper [9]: Adaptive virtual metrology design for semiconductor dry etching process through locally weighted partial least squares
+
+[2] Application development of virtual metrology in semiconductor industry
+4.4 Advanced Process Control
+In a 300mm FAB environment which is developed with advanced nanotechnology, process control is much more difficult then before because of the much more tighten process window in advanced technology and non-visible defect.
+Process control specification is easily to be out of the tool's capability. We originally rely on the metrology data feedback to APC (advanced process control) system control for recipe adjustment.
+Virtual metrology integrated with real-time tool sensor data validation and real-time tool performance forecast, it can be adapted to advanced process control loop to provide real-time tool control capability. This real-time process control depicted in Fig 8 can improve wafer quality, tool productivity and cycle time.
+
+VM성능에서 MAPE 사용
+(Cited by An intelligent virtual metrology system with adaptive update for semiconductor manufacturing)
