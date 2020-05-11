@@ -1,3 +1,6 @@
+https://blog.lgcns.com/2028 제조에서 edge computing
+Classification at the Edge: Implementation and Performance Evaluation   kubernetes, edge
+
 1. MAD (Mean Absolute Deviation) : Sum of|A - F|/n
 2. RMSE : 에러가 예측하려는 크기에 의존적인 에러 존재
           https://brunch.co.kr/@chris-song/34
